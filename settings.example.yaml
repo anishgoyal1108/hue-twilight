@@ -1,0 +1,17 @@
+# Copy to settings.yaml and point HUE_SETTINGS at it, or keep the same two keys in a note's YAML frontmatter.
+# Every value here is the built-in default, so an empty file behaves the same.
+sleep:
+  bed_fade: 20        # minutes of wind-down when `lights-out` is given no --fade
+  bed_style: basic    # basic dims the light already showing; sunset lets the Hue app swap in its own palette
+  nap_min: 60         # `nap` with no length
+  nap_fade: 10        # minutes of sunrise at the end of a nap
+lamp:
+  study: {ct: 233, bri: 254}   # the resting light a cue returns to during the day
+  amber_lead: 15               # amber cue this many minutes before the plan's wind-down block
+  meal_cue: green              # colour for meals at home in the plan
+  evening: []                  # daily stages, e.g. - {at: "19:30", xy: [0.55, 0.4], bri: 120, fade: 10}
+  cues:                        # hue+sat, ct or xy; hold = minutes before going back to the resting light
+    green: {hue: 25500, hold: 3}
+    blue: {hue: 46920, hold: 15}
+    amber: {bri: 35, fade: 15, flash: false, hold: 0}
+    purple: {hue: 50000, hold: 3}
